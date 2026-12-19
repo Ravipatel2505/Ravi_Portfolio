@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ravikumar Uchadadiya, AI Engineer</title>
+    <meta name="description" content="Portfolio of Ravikumar Uchadadiya, an AI Engineer who builds agentic AI, multi-agent systems, knowledge graphs, RAG and voice AI for the enterprise." />
+    <meta name="theme-color" content="#e8ebdf" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23123830'/%3E%3Cpath d='M20 47V17h14a9.5 9.5 0 0 1 1.5 18.9L45 47' fill='none' stroke='%23f2b134' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <!-- Critical CSS: the page is covered by the loader from the first paint, so unstyled HTML is never visible. -->
+    <style>
+      html { background: #e8ebdf; }
+      html:not(.ready) { overflow: hidden; }
+      body { margin: 0; }
+      #curtain { position: fixed; inset: 0; z-index: 300; background: #123830; display: grid; place-items: center; }
+      #curtain i { display: block; width: min(14rem, 40vw); height: 3px; background: #f2b134; transform-origin: left; animation: load 1.1s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }
+      @keyframes load { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    </style>
+    <noscript><style>#curtain { display: none; } html:not(.ready) { overflow: auto; }</style></noscript>
+  </head>
+  <body>
+    <a class="skip" href="#about">Skip to content</a>
+    <div id="curtain" aria-hidden="true"><i></i></div>
+
+    <header class="bar">
+      <a class="pill mark" href="#top" data-go translate="no" aria-label="Ravikumar Uchadadiya, back to top">Ravikumar U.</a>
+      <nav class="pills" aria-label="Sections">
+        <a class="pill" href="#work" data-go>Work</a>
+        <a class="pill" href="#agents" data-go>Demos</a>
+        <a class="pill" href="#stack" data-go>Background</a>
+        <a class="pill" href="#contact" data-go>Contact</a>
+      </nav>
+      <a class="pill solid" href="mailto:raviuchadadiya255@gmail.com">Email me</a>
+    </header>
+
+    <main>
+      <div class="hero-track" id="top">
+        <section class="hero" aria-label="Introduction">
+          <canvas id="obj" aria-hidden="true"></canvas>
+          <div class="hero-copy" id="heroCopy">
+            <p class="role">AI Engineer</p>
+            <h1 class="name" translate="no"><span class="ln"><span>Ravikumar</span></span><span class="ln"><span>Uchadadiya</span></span></h1>
+            <p class="tagline">Engineering intelligence. Building autonomous systems.</p>
+          </div>
+          <p class="obj-tip" id="objTip" aria-hidden="true"></p>
+          <p class="hint" id="hint" aria-hidden="true">Scroll</p>
+        </section>
+      </div>
+
+      <section id="about" class="statement" aria-label="About">
+        <div class="statement-in">
+          <p class="big" id="stmt">AI should not stop at generating answers. It should understand context, reason, use tools, work with other agents and finish the task.</p>
+          <p class="byline" id="byline">I’m an AI engineer at T-Systems (Deutsche Telekom Group) in Pune. Before that I built a multi-agent support system at John Deere.</p>
+        </div>
+      </section>
+
+      <section id="work" class="work" aria-labelledby="work-h">
+        <h2 id="work-h" class="sr">Selected work</h2>
+        <div class="h-track" id="hTrack"></div>
+        <div class="work-meter" aria-hidden="true"><span id="hCount">1 of 3</span><div class="meter"><i id="hBar"></i></div></div>
+      </section>
+
+      <section id="agents" class="demo dark pinned" aria-labelledby="agents-h">
+        <div class="wrap">
+          <header class="sec-head">
+            <h2 id="agents-h">Watch an agent team work.</h2>
+            <p class="lead">Scroll to send a made-up request through a supervisor and its tools.</p>
+          </header>
+          <div class="agents-grid">
+            <div class="panel agents-graph">
+              <svg id="wfSvg" viewBox="0 0 640 400" role="img" aria-label="A supervisor agent routing a request to knowledge, data, email and voice agents"></svg>
+              <div class="wf-foot"><p id="wfStep" aria-live="polite">Ready</p><div class="meter"><i id="wfMeter"></i></div></div>
+            </div>
+            <div class="panel trace">
+              <p class="panel-title">trace.log</p>
+              <ol class="log" id="wfLog" aria-live="polite"></ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="graph" class="demo dark pinned kg" aria-labelledby="graph-h">
+        <div class="kg-grid">
+          <div class="kg-side">
+            <h2 id="graph-h">My experience, as a graph.</h2>
+            <p class="lead">Scroll to grow it. Hover or drag any node.</p>
+            <ol class="kg-steps" id="kgSteps"></ol>
+            <pre class="cypher code" id="kgCypher" aria-label="Graph query for this step"></pre>
+            <div class="kg-inspect" id="kgInspect" aria-live="polite"></div>
+          </div>
+          <div class="kg-stage">
+            <canvas id="kgCanvas" role="img" aria-label="Interactive graph of my experience, projects and technology"></canvas>
+            <div class="kg-legend" id="kgLegend"></div>
+            <div class="kg-rank" id="kgRank"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ask" class="ask" aria-labelledby="ask-h">
+        <div class="wrap">
+          <header class="sec-head">
+            <h2 id="ask-h">Ask my résumé.</h2>
+            <p class="lead">A search engine running in your browser. No server, no AI model, and every answer shows its sources.</p>
+          </header>
+          <div class="ask-grid">
+            <div class="ask-main">
+              <form id="askForm" class="ask-form" autocomplete="off">
+                <label class="sr" for="askInput">Question about my résumé</label>
+                <input id="askInput" name="q" type="text" placeholder="Try: Which projects use RAG?…" spellcheck="false" />
+                <button class="btn solid" type="submit">Search</button>
+              </form>
+              <div class="chips" id="askChips"></div>
+              <label class="switch"><input type="checkbox" id="askGraph" checked /><i aria-hidden="true"></i><span>Follow links in the graph</span></label>
+              <p class="ask-meta" id="askMeta" aria-live="polite"></p>
+              <p class="ask-answer" id="askAnswer" aria-live="polite"></p>
+            </div>
+            <ol class="ask-hits" id="askHits" aria-label="Sources"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="voice" class="demo dark pinned" aria-labelledby="voice-h">
+        <div class="wrap">
+          <header class="sec-head">
+            <h2 id="voice-h">Voice agents are a latency problem.</h2>
+            <p class="lead">Scroll to make one conversational turn faster. A generic example with illustrative timings.</p>
+          </header>
+          <div class="vx" id="vx"></div>
+        </div>
+      </section>
+
+      <section id="stack" class="stack" aria-labelledby="stack-h">
+        <div class="wrap split">
+          <h2 id="stack-h">Tools I reach for.</h2>
+          <dl class="stack-list" id="stackList"></dl>
+        </div>
+      </section>
+
+      <section id="education" class="edu" aria-labelledby="edu-h">
+        <div class="wrap split">
+          <h2 id="edu-h">Where I studied.</h2>
+          <div>
+            <ol class="rows" id="eduRows"></ol>
+            <h3 class="edu-sub">Along the way</h3>
+            <ul class="rows" id="recRows"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact dark" aria-labelledby="contact-h">
+        <div class="wrap">
+          <h2 id="contact-h" class="mega">Let’s build something intelligent.</h2>
+          <a class="mail" id="mailLink" href="mailto:raviuchadadiya255@gmail.com" translate="no">raviuchadadiya255@gmail.com</a>
+          <div class="contact-row" id="contactRow"></div>
+        </div>
+        <div class="wrap">
+          <footer class="foot">
+            <p>© 2026 Ravikumar Uchadadiya. Pune, India.</p>
+            <p>Built with GSAP ScrollTrigger and Three.js. No tracking, no API keys.</p>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
